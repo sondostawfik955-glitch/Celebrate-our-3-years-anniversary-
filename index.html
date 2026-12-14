@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>احتفال بأحلى تلت سنين — Fares &amp; Sondos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark-1: #2b0612;
+      --bg-dark-2: #4b0d20;
+      --bg-dark-3: #1d030b;
+      --card-bg: #fff6f8;
+      --inner-bg: #ffffff;
+      --border-pink: #f4ccd6;
+      --accent-red-1: #e11d48;
+      --accent-red-2: #be123c;
+      --accent-red-dark: #9f1239;
+      --text-main: #231117;
+      --text-muted: #6e4a55;
+      --badge-bg: #ffe9ef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, var(--bg-dark-2) 0%, var(--bg-dark-1) 55%, var(--bg-dark-3) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 14px 48px;
+    }
+
+    /* Animated 3D-style hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -80px;
+      opacity: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-12deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(18px) rotate(10deg) scale(1.02);
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-14px) rotate(-8deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .main-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px 18px 28px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 220, 230, 0.35);
+      animation: cardEnter 0.45s ease out;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      color: var(--accent-red-2);
+      border: 1px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0 auto 12px;
+    }
+
+    .center-block {
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .inner-box {
+      background: var(--inner-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 20px 14px;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.06);
+    }
+
+    .question-heading {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-btn {
+      width: 100%;
+      background: #fff9fa;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      direction: ltr;
+    }
+
+    .date-btn:hover {
+      background: #ffeef2;
+      border-color: var(--accent-red-1);
+      transform: translateY(-1px);
+    }
+
+    .date-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Quiz Header & Progress */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .quiz-hint {
+      color: var(--text-main);
+    }
+
+    .quiz-step {
+      color: var(--accent-red-1);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #fce4ea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-red-1), var(--accent-red-dark));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent-red-1);
+      background: #fff5f7;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.985);
+    }
+
+    .radio-ring {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-red-1);
+      background: #ffffff;
+    }
+
+    /* Outro / Suspense Screen */
+    .btn-soft {
+      width: 100%;
+      background: #ffeef2;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-red-2);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-soft:hover {
+      background: #ffe2e9;
+    }
+
+    .btn-red {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-red-1) 0%, var(--accent-red-dark) 100%);
+      border: none;
+      border-radius: 15px;
+      padding: 15px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-red:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-red:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dashed {
+      width: 100%;
+      background: #fff7f9;
+      border: 1.5px dashed #e598ab;
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-red-2);
+      cursor: pointer;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Final Celebration Screen */
+    .date-badge-solid {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-red-1), var(--accent-red-dark));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .lover-name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-red-2);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .sub-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .eng-tagline {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .soft-date-pill {
+      background: var(--badge-bg);
+      color: var(--accent-red-2);
+      border: 1px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .dashed-divider {
+      border: none;
+      border-top: 1.5px dashed var(--border-pink);
+      margin: 16px 0 20px;
+    }
+
+    .message-card {
+      background: var(--inner-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+    }
+
+    .message-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff0f4;
+      border: 1px solid var(--border-pink);
+      color: var(--accent-red-2);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+    }
+
+    .love-letter p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .love-letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Song Card */
+    .song-card {
+      background: var(--inner-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .song-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .custom-player-bar {
+      background: #f1f3f4;
+      border-radius: 999px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .play-pause-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #202124;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-readout {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #3c4043;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .seek-slider {
+      flex: 1;
+      accent-color: #202124;
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .vol-btn {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #202124;
+    }
+
+    .song-caption {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .song-status {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .signature-line {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-red-2);
+      padding-top: 6px;
+    }
+
+    /* Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 3, 8, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border: 2px solid var(--border-pink);
+      border-radius: 26px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.22s ease;
+    }
+
+    .modal-icon {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-red-2);
+      margin-bottom: 8px;
+    }
+
+    .modal-subtitle {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Hearts Background -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- STAGE 1: Intro + Date Question -->
+    <section class="main-card" id="stageIntro">
+      <div class="center-block">
+        <div class="top-pill">✨ احتفال بأحلى تلت سنين ✨</div>
+        <h1 class="hero-title">احلي مسا على Fares ❤️</h1>
+        <p class="hero-subtitle">احتفال صغنن من قلبي لحبيب قلبي.</p>
+      </div>
+
+      <div class="inner-box">
+        <h2 class="question-heading">تفتكر الاحتفال دا بمناسبة يوم ايه ؟</h2>
+        <div class="options-stack">
+          <button class="date-btn" onclick="handleDateChoice('14/02/2023')">14/02/2023</button>
+          <button class="date-btn" onclick="handleDateChoice('15/12/2023')">15/12/2023</button>
+          <button class="date-btn" onclick="handleDateChoice('01/01/2024')">01/01/2024</button>
+          <button class="date-btn" onclick="handleDateChoice('16/05/2024')">16/05/2024</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: 3-Question Quiz -->
+    <section class="main-card hidden" id="stageQuiz">
+      <div class="inner-box">
+        <div class="quiz-meta">
+          <span class="quiz-hint">ركزز هاا ركزز 😉</span>
+          <span class="quiz-step" id="quizStepText">السؤال 1 من 3</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar" style="width: 33.33%;"></div>
+        </div>
+        <h2 class="question-heading" id="quizQuestionText"></h2>
+        <div class="options-stack" id="quizOptionsBox"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Suspense Screen -->
+    <section class="main-card hidden" id="stageOutro">
+      <div class="inner-box center-block">
+        <div class="top-pill">🎉 خلص الكويز يحياتي!</div>
+        <h2 class="question-heading">فاكر كدا خلصنا خالص؟</h2>
+        <div class="options-stack">
+          <button class="btn-soft" id="btnYesDone" onclick="handleYesDone()">آه</button>
+          <button class="btn-red" id="btnNoNotDone" onclick="openFinalCelebration()">لأ</button>
+          <button class="btn-dashed hidden" id="btnNoObvious" onclick="openFinalCelebration()">مخلصناش لا طبعاً</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Final Celebration + Letter + Song -->
+    <section class="main-card hidden" id="stageFinal">
+      <div class="center-block">
+        <div class="date-badge-solid">15/12/2023</div>
+        <h1 class="lover-name">Fares حبيبي</h1>
+        <div class="sub-meta-row">
+          <span class="eng-tagline">three years together</span>
+          <span class="soft-date-pill">15/12/2023</span>
+        </div>
+      </div>
+
+      <hr class="dashed-divider" />
+
+      <div class="message-card">
+        <div class="center-block">
+          <div class="message-header-pill">💕 Happy Message 💕</div>
+        </div>
+        <div class="love-letter">
+          <p>مش مصدقة إننا كملنا ٣ سنين مع بعض.. الوقت جري بطريقة غريبة، وإنت لسه أكتر حد بيفرق معايا في اليوم كله. تلات سنين كاملين مستحملني فيهم ولسه مكمل؟ ده لوحده محتاج شهادة تقدير! 😂❤️ بس بجد، دول من أحلى وأصدق الحاجات اللي حصلتلي، وكل يوم عدى فيهم كان ليه طعم مختلف عشان إنت موجود. يمكن في الأول كان الموضوع مجرد بداية، بس دلوقتي إنت بقيت جزء مني ومن يومي ومن تفكيري.</p>
+          <p>في التلات سنين دول عرفت يعني إيه حد يبقى فاهمني من غير ما أتكلم، عارف إمتى أكون مبسوطة وإمتى محتاجة اللي يطبطب عليا من غير ما أقول، وحد بيستحمل تقلباتي ووقتي الصعب قبل الحلو، وحد وجوده لوحده بيطمني وبيشيل عني كتير. كبرنا سوا، وعرفنا بعض أكتر، بحب طريقتك، وبحب إحساسي وأنا جنبك، وبحب إن مهما الدنيا لفت بينا ومهما ضغطت علينا، بفضل حاسة إننا دايماً بنرجع لبعض. بحبك يا فارس ومهما لفيت مش هلاقي حد زيك.. أنا بحبك مش بس عشان اللحظات الحلوة، أنا بحبك عشان إنت السند، والصحبة، والبيت اللي برجعله، والأمان، والاختيار اللي بختاره كل يوم من جديد مهما حصل. شكراً على كل مرة هونت فيها عليا، وعلى كل تفصيلة صغيرة عملتها عشان تفرحني، بحب وجودك في حياتي بكل تفاصيله.</p>
+          <p>ربنا يخليك ليا ويخليني ليك ويبعد عننا أي حاجة وحشة، ويا رب دايماً مع بعض والسنين الجاية والعمر كله سوا بنفس القرب والمحبة دي. ربنا يخليك ليا في كل اللي جاي، وتفضل دايماً حبيبي اللي مفيش زيه، وكل سنة وانت منور حياتي.</p>
+        </div>
+      </div>
+
+      <div class="song-card">
+        <h3 class="song-title">اغنية مني ليك 🎧</h3>
+        <audio id="songAudio" preload="metadata" src="audio.mp3"></audio>
+
+        <div class="custom-player-bar">
+          <button class="play-pause-btn" id="playPauseBtn" onclick="toggleSong()" aria-label="تشغيل أو إيقاف الأغنية">▶</button>
+          <span class="time-readout" id="timeReadout">0:00 / 0:22</span>
+          <input type="range" class="seek-slider" id="seekSlider" min="0" max="22" value="0" step="0.1" oninput="seekSong(this.value)" />
+          <button class="vol-btn" id="muteBtn" onclick="toggleMute()" aria-label="كتم الصوت">🔊</button>
+        </div>
+
+        <p class="song-caption">بحبك بحبك (بحبك)</p>
+        <p class="song-status" id="songStatus">الدنيا أجمل وإنت ماليها — بهاء سلطان (ارفع ملف audio.mp3 بجانب الصفحة لتشغيل المقطع الصوتي مباشرة)</p>
+      </div>
+
+      <div class="signature-line">— من سندستك 💕</div>
+    </section>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon" id="modalIcon">😘</div>
+      <h3 class="modal-title" id="modalTitle">بوسة ليك عشان شطور</h3>
+      <p class="modal-subtitle" id="modalSubtitle">شطور يلا نكمل</p>
+      <button class="btn-red" id="modalActionBtn" onclick="handleModalAction()">بينا تيست صغنون</button>
+    </div>
+  </div>
+
+  <script>
+    // Create floating 3D-styled red hearts in background
+    (function createFloatingHearts() {
+      const container = document.getElementById("heartsBg");
+      const heartColors = [
+        "radial-gradient(circle at 30% 30%, #ff6b8b, #be123c 70%, #6b061d)",
+        "radial-gradient(circle at 30% 30%, #ff85a1, #e11d48 70%, #881337)",
+        "radial-gradient(circle at 30% 30%, #fb7185, #9f1239 75%, #4c0519)"
+      ];
+
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        const size = 24 + (i % 5) * 11;
+        const left = ((i * 17 + 7) % 94);
+        const duration = 9 + (i % 6) * 2.5;
+        const delay = -((i * 1.9) % 14);
+        const grad = heartColors[i % heartColors.length];
+
+        heart.style.width = size + "px";
+        heart.style.height = size + "px";
+        heart.style.left = left + "%";
+        heart.style.animationDuration = duration + "s";
+        heart.style.animationDelay = delay + "s";
+
+        heart.innerHTML = `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <defs>
+              <radialGradient id="hg${i}" cx="32%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#ff8fab" />
+                <stop offset="45%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#69061b" />
+              </radialGradient>
+            </defs>
+            <path d="M50 88 C50 88 10 61 10 33 C10 19 21 10 34 10 C42 10 47 14 50 20 C53 14 58 10 66 10 C79 10 90 19 90 33 C90 61 50 88 50 88 Z" fill="url(#hg${i})" />
+            <ellipse cx="32" cy="25" rx="8" ry="4.5" transform="rotate(-25 32 25)" fill="rgba(255,255,255,0.35)" />
+          </svg>
+        `;
+        container.appendChild(heart);
+      }
+    })();
+
+    const quizQuestions = [
+      {
+        question: "بتحب ايه اكتر حاجة؟",
+        correctIndex: 2,
+        options: [
+          "بيتزا سخنة وجبنة سايحة 🍕",
+          "برجر وبطاطس مقرمشة 🍔",
+          "بحب سندس حبيبتي 💕",
+          "أكلة بحرية أو شاورما 🌯"
+        ]
+      },
+      {
+        question: "ايه هو ناديك المفضل اللي بتشجعه؟",
+        correctIndex: 3,
+        options: [
+          "الأهلي 🔴",
+          "الزمالك ⚪",
+          "ريال مدريد أو برشلونة ⚽",
+          "مبحبش قد سندس ❤️"
+        ]
+      },
+      {
+        question: "لو نفسك تسافر مكان هتسافر فين؟",
+        correctIndex: 3,
+        options: [
+          "باريس أو لندن ✈️",
+          "المالديف وشواطئ البحر 🏝️",
+          "دبي أو إسطنبول 🏙️",
+          "أفضل مع سندس حبيبتي 💕"
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let modalMode = null;
+
+    function showModal({ icon, title, subtitle, buttonText, mode }) {
+      modalMode = mode;
+      document.getElementById("modalIcon").textContent = icon;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalActionBtn").textContent = buttonText;
+      document.getElementById("modalBackdrop").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("active");
+    }
+
+    function handleModalAction() {
+      const mode = modalMode;
+      closeModal();
+      if (mode === "start_quiz") {
+        document.getElementById("stageIntro").classList.add("hidden");
+        document.getElementById("stageQuiz").classList.remove("hidden");
+        currentQuestionIndex = 0;
+        renderQuizQuestion();
+      } else if (mode === "next_question") {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizQuestions.length) {
+          renderQuizQuestion();
+        } else {
+          document.getElementById("stageQuiz").classList.add("hidden");
+          document.getElementById("stageOutro").classList.remove("hidden");
+        }
+      }
+    }
+
+    function handleDateChoice(selectedDate) {
+      if (selectedDate === "15/12/2023") {
+        showModal({
+          icon: "😘",
+          title: "بوسة ليك عشان شطور",
+          subtitle: "شطور يلا نكمل",
+          buttonText: "بينا تيست صغنون",
+          mode: "start_quiz"
+        });
+      } else {
+        showModal({
+          icon: "🚫",
+          title: "😡 طب مفيش احتفال هاا",
+          subtitle: "اختار الإجابة الصح علشان نكمل 🎉",
+          buttonText: "الرجوع والاختيار تاني",
+          mode: "retry"
+        });
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      document.getElementById("quizStepText").textContent = `السؤال ${currentQuestionIndex + 1} من ${quizQuestions.length}`;
+      document.getElementById("quizProgressBar").style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = q.question;
+
+      const optionsBox = document.getElementById("quizOptionsBox");
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span>${optText}</span><span class="radio-ring"></span>`;
+        btn.onclick = () => handleQuizAnswer(idx === q.correctIndex);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(isCorrect) {
+      if (isCorrect) {
+        const isLast = currentQuestionIndex === quizQuestions.length - 1;
+        showModal({
+          icon: "😘",
+          title: "بوسة ليك عشان شطور",
+          subtitle: isLast ? "آخر سؤال وعدى على خير" : "شطور يلا نكمل",
+          buttonText: isLast ? "يلا نشوف اللي بعده" : "السؤال اللي بعده",
+          mode: "next_question"
+        });
+      } else {
+        showModal({
+          icon: "🚫",
+          title: "😡 طب مفيش احتفال هاا",
+          subtitle: "اختار الإجابة الصح علشان نكمل 🎉",
+          buttonText: "الرجوع والاختيار تاني",
+          mode: "retry"
+        });
+      }
+    }
+
+    function handleYesDone() {
+      document.getElementById("btnNoObvious").classList.remove("hidden");
+      showModal({
+        icon: "🚫",
+        title: "😡 طب مفيش احتفال هاا",
+        subtitle: "اختار الإجابة الصح علشان نكمل 🎉",
+        buttonText: "الرجوع والاختيار تاني",
+        mode: "retry"
+      });
+    }
+
+    function openFinalCelebration() {
+      document.getElementById("stageOutro").classList.add("hidden");
+      document.getElementById("stageFinal").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const audio = document.getElementById("songAudio");
+      audio.play().catch(() => {});
+    }
+
+    // Audio player controls
+    const audioEl = document.getElementById("songAudio");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const seekSlider = document.getElementById("seekSlider");
+    const timeReadout = document.getElementById("timeReadout");
+    const muteBtn = document.getElementById("muteBtn");
+    const songStatus = document.getElementById("songStatus");
+
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${rem < 10 ? "0" : ""}${rem}`;
+    }
+
+    function toggleSong() {
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          songStatus.textContent = "جاري التشغيل: الدنيا أجمل وإنت ماليها — بهاء سلطان";
+        }).catch(() => {
+          songStatus.textContent = "أضف ملف audio.mp3 في نفس مجلد الصفحة لتشغيل المقطع الصوتي.";
+        });
+      } else {
+        audioEl.pause();
+      }
+    }
+
+    function seekSong(val) {
+      audioEl.currentTime = Number(val);
+    }
+
+    function toggleMute() {
+      audioEl.muted = !audioEl.muted;
+      muteBtn.textContent = audioEl.muted ? "🔇" : "🔊";
+    }
+
+    audioEl.addEventListener("play", () => {
+      playPauseBtn.textContent = "❚❚";
+    });
+
+    audioEl.addEventListener("pause", () => {
+      playPauseBtn.textContent = "▶";
+    });
+
+    audioEl.addEventListener("loadedmetadata", () => {
+      if (!isNaN(audioEl.duration) && isFinite(audioEl.duration)) {
+        seekSlider.max = audioEl.duration;
+        timeReadout.textContent = `${formatSec(audioEl.currentTime)} / ${formatSec(audioEl.duration)}`;
+      }
+    });
+
+    audioEl.addEventListener("timeupdate", () => {
+      seekSlider.value = audioEl.currentTime;
+      const total = (!isNaN(audioEl.duration) && isFinite(audioEl.duration)) ? audioEl.duration : 22;
+      timeReadout.textContent = `${formatSec(audioEl.currentTime)} / ${formatSec(total)}`;
+    });
+  </script>
+</body>
+</html>
